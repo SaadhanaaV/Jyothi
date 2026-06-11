@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JYOTHI - Mentorship</title>
+<link rel="stylesheet" href="jyothi-style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">JYOTHI</div>
+      <nav class="nav">
+        <a class="nav-btn" href="index.html">Dashboard</a>
+        <a class="nav-btn active" href="mentorship.html">Mentorship</a>
+        <a class="nav-btn" href="learning.html">Learning</a>
+        <a class="nav-btn" href="achievements.html">Achievements</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="main-content">
+  <div class="container">
+    <div class="mentor-match">
+      <h2 style="color: var(--primary); margin-bottom: 2rem;">🤝 Chat with Your Mentors</h2>
+      <div class="mentor-card" onclick="startChat('Priya')">
+        <div class="mentor-avatar">P</div>
+        <div style="flex: 1;">
+          <h4>Priya Sharma</h4>
+          <p>Computer Science Student • 95% Match</p>
+          <p style="color: #6b7280; font-size: 0.9rem;">Math & Science help</p>
+        </div>
+        <button class="btn" onclick="startChat('Priya'); event.stopPropagation()">Chat</button>
+      </div>
+      <div class="mentor-card" onclick="startChat('Anita')">
+        <div class="mentor-avatar">A</div>
+        <div style="flex: 1;">
+          <h4>Anita Reddy</h4>
+          <p>Engineer • 88% Match</p>
+          <p style="color: #6b7280; font-size: 0.9rem;">Career & Motivation guidance</p>
+        </div>
+        <button class="btn" onclick="startChat('Anita'); event.stopPropagation()">Chat</button>
+      </div>
+      <div class="mentor-card" onclick="startChat('Dr. Sunita')">
+        <div class="mentor-avatar">S</div>
+        <div style="flex: 1;">
+          <h4>Dr. Sunita Patel</h4>
+          <p>Doctor • 92% Match</p>
+          <p style="color: #6b7280; font-size: 0.9rem;">Wellness & Study tips</p>
+        </div>
+        <button class="btn" onclick="startChat('Dr. Sunita'); event.stopPropagation()">Chat</button>
+      </div>
+    </div>
+    <div class="chat-container" id="chatContainer">
+      <div class="chat-header">
+        <span id="chatPartner">Chat with Mentor</span>
+        <button class="btn" style="background:none; color: white; font-size: 1.8rem; font-weight: bold; padding: 0;" onclick="closeChat()">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input">
+        <input id="messageInput" type="text" placeholder="Type your message..." onkeypress="handleEnter(event)" autocomplete="off" />
+        <button class="btn" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  let chatMessages = [];
+  const mentorGreetings = {
+    'Priya': "Hi! I'm here to help with your math and science questions.",
+    'Anita': "Hello! I can guide you on your career and motivation.",
+    'Dr. Sunita': "Hi! Let's talk about study tips and wellness."
+  };
+  function mentorKeywordResponse(message, mentor) {
+    const msg = message.toLowerCase();
+    if (mentor === 'Priya') {
+      if(msg.includes('photosynthesis'))
+        return "Photosynthesis is the process by which green plants use sunlight to convert carbon dioxide and water into food (glucose) and oxygen. This happens in the chloroplasts using the pigment chlorophyll.";
+      if(msg.includes('gravity'))
+        return "Gravity is a force that pulls objects towards the center of the Earth or towards any other physical body having mass.";
+      if(msg.includes('evaporation'))
+        return "Evaporation is the process by which a liquid changes into a gas, usually when heated. For example, water turning into vapor during boiling or drying.";
+      if(msg.includes('electricity'))
+        return "Electricity is the flow of electric charge, usually carried by electrons in wires. It's what powers your lights, fans, and gadgets!";
+      if(msg.match(/what[\s\S]*is\s*2\s*\+\s*2/) || msg.match(/2\s*\+\s*2/))
+        return "2 + 2 is 4.";
+      if(msg.match(/what[\s\S]*is[\s\S]*(\d+)[ ]*([\+\-\*\/])[ ]*(\d+)/)){
+        try{
+          let res=msg.match(/is[\s\S]*?(\d+)[ ]*([\+\-\*\/])[ ]*(\d+)/); 
+          if(res){
+            let a=Number(res[1]), op=res[2], b=Number(res[3]);
+            let ans=(op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b);
+            return `${a} ${op} ${b} is ${isNaN(ans)?'invalid':ans}.`;
+          }
+        }catch(e){}
+      }
+      if(msg.includes('math')) return "Let's tackle this math topic together! What's your question?";
+      if(msg.includes('science')) return "Science can be fascinating! Which chapter are you struggling with?";
+      if(msg.includes('doubt') || msg.includes('question')) return "Send me your doubt, I'll try to explain step by step.";
+      return "I'm here to help you study. You can ask about science or math terms, or even calculations!";
+    }
+    else if (mentor === 'Anita') {
+      if(msg.includes('career') || msg.includes('options')) return "Tell me about your interests, and I can suggest some career paths. For example, if you like coding, engineering, medicine, art, or business!";
+      if(msg.includes('coding') || msg.includes('programming')) return "Coding is a great skill! You could become a software engineer, app developer, data scientist, or even work in robotics.";
+      if(msg.includes('engineer')) return "Engineering has many branches like computer, electrical, civil, and mechanical. Is there a type of engineering you're most interested in?";
+      if(msg.includes('study')) return "Consistency is key! Try to set a study schedule and take short breaks for the best results.";
+      return "I'm here for career guidance and motivation. How can I help you today?";
+    }
+    else if (mentor === 'Dr. Sunita') {
+      if(msg.match(/stress|anxi|tension/)) return "If you're feeling stressed, try slow deep breaths and take a short walk. Talking to someone helps too!";
+      if(msg.match(/study[\s\S]*tip/)) return "Balance your study time and relax; a fresh mind remembers more. Try the Pomodoro technique: 25 minutes study, 5 min break.";
+      if(msg.includes('happy')) return "I'm glad to hear you're happy! Keeping a positive attitude helps your progress.";
+      if(msg.includes('health')) return "Remember to take care of your body: eat regular meals, stay hydrated, and get enough sleep to support your studies.";
+      return "I'm here to help with study tips and well-being. Tell me how you're feeling or ask about routines!";
+    }
+    return "That's interesting! Can you tell me more so I can help?";
+  }
+  function addMessage(sender, text) {
+    const container = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'message ' + sender;
+    div.innerHTML = `<div class="message-bubble">${text}</div>`;
+    container.appendChild(div);
+    container.scrollTop = container.scrollHeight;
+    chatMessages.push({ sender, text, timestamp: Date.now() });
+  }
+  function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+    if(!text) return;
+    addMessage('user', text);
+    input.value = '';
+    const mentor = document.getElementById('chatPartner').textContent.replace('Chat with ', '').trim();
+    setTimeout(() => {
+      const response = mentorKeywordResponse(text, mentor);
+      addMessage('mentor', response);
+    }, 800);
+  }
+  function startChat(name) {
+    document.getElementById('chatContainer').style.display = 'flex';
+    document.getElementById('chatPartner').textContent = `Chat with ${name}`;
+    document.getElementById('chatMessages').innerHTML = '';
+    chatMessages = [];
+    addMessage('mentor', mentorGreetings[name] || "Hello! How can I help you?");
+    document.getElementById('messageInput').focus();
+  }
+  function closeChat() {
+    document.getElementById('chatContainer').style.display = 'none';
+  }
+  function handleEnter(e){
+    if(e.key === 'Enter'){sendMessage();}
+  }
+</script>
+</body>
+</html>

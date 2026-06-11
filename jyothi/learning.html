@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>JYOTHI - Learning</title>
+<link rel="stylesheet" href="jyothi-style.css" />
+</head>
+<body>
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <div class="logo">JYOTHI</div>
+      <nav class="nav">
+        <a class="nav-btn" href="index.html">Dashboard</a>
+        <a class="nav-btn" href="mentorship.html">Mentorship</a>
+        <a class="nav-btn active" href="learning.html">Learning</a>
+        <a class="nav-btn" href="achievements.html">Achievements</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main class="main-content">
+  <div class="container">
+    <div class="quiz-container">
+      <div class="quiz-status"><span id="quizProgress">Quiz 1 of 7</span></div>
+      <div id="quizContent">
+        <div class="question" id="questionText">What is the capital of India?</div>
+        <div class="options" id="optionsContainer"></div>
+        <button class="btn" id="submitBtn" onclick="submitAnswer()" disabled>Submit Answer</button>
+      </div>
+      <div id="resultContainer" style="display:none;">
+        <h3 id="resultText"></h3>
+        <p id="explanationText"></p>
+        <button class="btn" onclick="nextQuestion()">Next Question</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script>
+  const quizData = [
+    {
+      question: "What is the capital of India?",
+      options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
+      correct: 1,
+      explanation: "New Delhi is the capital of India."
+    },
+    {
+      question: "Which planet is closest to the Sun?",
+      options: ["Venus", "Earth", "Mercury", "Mars"],
+      correct: 2,
+      explanation: "Mercury is the closest planet to the Sun."
+    },
+    {
+      question: "What is H2O commonly known as?",
+      options: ["Oxygen", "Salt", "Water", "Hydrogen"],
+      correct: 2,
+      explanation: "H2O is the chemical formula for water."
+    },
+    {
+      question: "What is 15 + 7 × 3?",
+      options: ["66", "36", "45", "21"],
+      correct: 1,
+      explanation: "Order of operations: 7×3=21, then 15+21=36."
+    },
+    {
+      question: "Who invented the light bulb?",
+      options: ["Isaac Newton", "Thomas Edison", "Albert Einstein", "Marie Curie"],
+      correct: 1,
+      explanation: "Thomas Edison invented the practical light bulb."
+    },
+    {
+      question: "What do green leaves make during photosynthesis?",
+      options: ["Oxygen", "Sugar", "Chlorophyll", "Protein"],
+      correct: 1,
+      explanation: "Green leaves make sugar (glucose) using sunlight."
+    },
+    {
+      question: "Which is the largest organ in the human body?",
+      options: ["Heart", "Liver", "Skin", "Brain"],
+      correct: 2,
+      explanation: "Skin is the largest organ of the human body."
+    }
+  ];
+
+  let currentQuiz = 0;
+  let selectedAnswer = null;
+
+  function updateQuizProgress(){
+    document.getElementById('quizProgress').textContent =
+      `Quiz ${currentQuiz+1} of ${quizData.length}`;
+  }
+
+  function loadCurrentQuiz() {
+    updateQuizProgress();
+    const quiz = quizData[currentQuiz];
+    document.getElementById('questionText').textContent = quiz.question;
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    quiz.options.forEach((option, index) => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'option';
+      optionDiv.textContent = option;
+      optionDiv.onclick = () => selectOption(optionDiv, index);
+      optionsContainer.appendChild(optionDiv);
+    });
+    selectedAnswer = null;
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('resultContainer').style.display = 'none';
+    document.getElementById('quizContent').style.display = 'block';
+  }
+
+  function selectOption(element, index) {
+    document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+    element.classList.add('selected');
+    selectedAnswer = index;
+    document.getElementById('submitBtn').disabled = false;
+  }
+
+  function submitAnswer() {
+    const quiz = quizData[currentQuiz];
+    const isCorrect = selectedAnswer === quiz.correct;
+    document.getElementById('quizContent').style.display = 'none';
+    document.getElementById('resultContainer').style.display = 'block';
+    document.getElementById('resultText').textContent = isCorrect ? '🎉 Correct!' : '❌ Incorrect';
+    document.getElementById('resultText').style.color = isCorrect ? 'var(--success)' : 'var(--danger)';
+    document.getElementById('explanationText').textContent = quiz.explanation;
+  }
+
+  function nextQuestion() {
+    currentQuiz = (currentQuiz + 1) % quizData.length;
+    loadCurrentQuiz();
+  }
+
+  window.addEventListener('DOMContentLoaded', loadCurrentQuiz);
+</script>
+</body>
+</html>
